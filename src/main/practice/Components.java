@@ -12,10 +12,7 @@ public final class Components {
   // an array of its two endpoints. Assumes numVertices is positive and every
   // endpoint is between 0 and numVertices - 1.
   public static int countComponents(int numVertices, int[][] edges) {
-    UnionFind sets = new UnionFind(numVertices);
-    for (int[] edge : edges) {
-      sets.union(edge[0], edge[1]);
-    }
-    return sets.count();
+    // TODO: Implement me
+    throw new UnsupportedOperationException("TODO: Implement me");
   }
 }
