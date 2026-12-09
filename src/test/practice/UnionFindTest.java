@@ -126,38 +126,38 @@ public class UnionFindTest {
   }
 
   @Test
-  public void kruskalUnionsConnectThreeAndFive() {
+  public void kruskalUnionsConnectZeroAndOne() {
     UnionFind sets = kruskalUnions();
-    assertTrue(sets.connected(3, 5));
+    assertTrue(sets.connected(0, 1));
   }
 
   @Test
-  public void kruskalUnionsLeaveTwoAndThreeApart() {
+  public void kruskalUnionsLeaveOneAndFourApart() {
     UnionFind sets = kruskalUnions();
-    assertFalse(sets.connected(2, 3));
+    assertFalse(sets.connected(1, 4));
   }
 
   @Test
   public void lastKruskalUnionLeavesOneSet() {
     UnionFind sets = kruskalUnions();
-    sets.union(2, 3);
+    sets.union(1, 4);
     assertEquals(1, sets.count());
   }
 
   @Test
   public void lastKruskalUnionPutsTheSmallerTreeUnderTheLargerOne() {
-    // Before union(2, 3), the tree of 0 has two elements and the tree of 1 has
-    // four. So 0 goes under 1.
+    // Before union(1, 4), the tree of 0 has four elements and the tree of 4 has
+    // two. So 4 goes under 0.
     UnionFind sets = kruskalUnions();
-    sets.union(2, 3);
-    assertEquals(1, parent(sets)[0]);
+    sets.union(1, 4);
+    assertEquals(0, parent(sets)[4]);
   }
 
   @Test
   public void lastKruskalUnionAddsTheSizesAtTheRoot() {
     UnionFind sets = kruskalUnions();
-    sets.union(2, 3);
-    assertEquals(6, size(sets)[1]);
+    sets.union(1, 4);
+    assertEquals(6, size(sets)[0]);
   }
 
   @Test
@@ -218,13 +218,13 @@ public class UnionFindTest {
 
   // Six elements, with the unions for the first four edges Kruskal's
   // algorithm takes on the graph from the chapter on minimum spanning trees.
-  // That leaves the sets {0, 2} and {1, 3, 4, 5}.
+  // That leaves the sets {0, 1, 2, 3} and {4, 5}.
   private UnionFind kruskalUnions() {
     UnionFind sets = new UnionFind(6);
     sets.union(0, 2);
+    sets.union(2, 3);
     sets.union(1, 3);
     sets.union(4, 5);
-    sets.union(1, 4);
     return sets;
   }
 
